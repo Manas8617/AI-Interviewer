@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Mock Interviewer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-window">
+    <div class="window-bar">
+      <div class="window-dots">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+      </div>
+
+      <span class="window-title">mock-interview.js</span>
+      <span class="window-status">● ready</span>
+    </div>
+
+    <div class="window-body">
+      <section id="home-screen">
+        <p class="eyebrow">// AI interview practice</p>
+
+        <h1 class="hero-title">
+          Think out loud.<br />
+          We'll tell you what landed.
+        </h1>
+
+        <p class="hero-sub">5 real questions, one honest report card afterward.</p>
+
+        <div class="field">
+          <label for="company-select">Target company</label>
+          <select id="company-select">
+            <option value="Google">Google</option>
+            <option value="Amazon">Amazon</option>
+            <option value="Microsoft">Microsoft</option>
+          </select>
+        </div>
+
+        <button id="start-btn" class="btn-primary">Start Interview →</button>
+      </section>
+
+      <section id="interview-screen" class="hidden">
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+
+        <p id="question-label" class="question-label">Question 1 of 5</p>
+        <div id="question-text" class="question-text">Loading...</div>
+
+        <textarea
+          id="answer-input"
+          class="answer-box"
+          placeholder="Type your answer here..."
+        ></textarea>
+
+        <button id="submit-btn" class="btn-primary">Next Question →</button>
+        <button id="restart-btn" class="btn-primary hidden">Practice Again</button>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

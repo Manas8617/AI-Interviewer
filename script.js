@@ -34,7 +34,7 @@ startBtn.addEventListener('click', async function() {
 })
 
 async function generateQuestions(company) {
-    const response = await fetch('http://localhost:3000/api/interview', {
+    const response = await fetch('/api/interview', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -107,7 +107,7 @@ async function getAllFeedback() {
         `Q${index + 1}: ${item.question}\nAnswer: ${item.answer}`
     ).join('\n\n')
 
-    const response = await fetch('http://localhost:3000/api/interview', {
+    const response = await fetch('/api/interview', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

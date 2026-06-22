@@ -7,6 +7,7 @@ const app = express()
 
 app.use(cors())
 app.use(express.json())
+app.use(express.static(__dirname))
 
 const groq = new Groq({
   apiKey: process.env.GROQ_API_KEY
@@ -32,7 +33,7 @@ app.post('/api/interview', async function (req, res) {
   }
 })
 
-const PORT = 3000
+const PORT = process.env.PORT || 3000
 
 app.listen(PORT, function () {
   console.log(`Server running on http://localhost:${PORT}`)

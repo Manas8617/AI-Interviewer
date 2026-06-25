@@ -1,5 +1,5 @@
 const startBtn = document.getElementById('start-btn')
-const companySelect = document.getElementById('company-select')
+const difficultySelect = document.getElementById('difficulty-select')
 const interviewScreen = document.getElementById('interview-screen')
 const homeScreen = document.getElementById('home-screen')
 const questionText = document.getElementById('question-text')
@@ -10,14 +10,14 @@ const progressBar = document.getElementById('progress-bar')
 const restartBtn = document.getElementById('restart-btn')
 
 let currentQuestion = 0
-let selectedCompany = ''
+let selectedDifficulty = ''
 let questions = []
 let userAnswers = []
 
 const totalQuestions = 5
 
 startBtn.addEventListener('click', async function() {
-    selectedCompany = companySelect.value
+    selectedDifficulty = difficultySelect.value
     homeScreen.style.display = 'none'
     interviewScreen.style.display = 'block'
     questionText.style.textAlign = 'center'
@@ -26,24 +26,33 @@ startBtn.addEventListener('click', async function() {
     questionLabel.textContent = 'Please wait...'
     submitBtn.disabled = true
 
-    questions = await generateQuestions(selectedCompany)
+    questions = await generateQuestions(selectedDifficulty)
     currentQuestion = 0
     userAnswers = []
     submitBtn.disabled = false
     showQuestion()
 })
 
-async function generateQuestions(company) {
+async function generateQuestions(difficulty) {
+    let technicalGuidance = ''
+    if (difficulty === 'Easy') {
+        technicalGuidance = 'Keep technical questions very basic: simple definitions (e.g. difference between an array and a stack), basic syntax concepts, or beginner logic problems. NO algorithms, NO Big-O analysis, NO system design.'
+    } else if (difficulty === 'Medium') {
+        technicalGuidance = 'Technical questions should cover common data structures (trees, queues, hash maps), basic algorithmic thinking, and simple problem-solving. Light complexity discussion is fine, but avoid advanced system design.'
+    } else if (difficulty === 'Hard') {
+        technicalGuidance = 'Technical questions can include algorithmic complexity, optimization tradeoffs, edge cases, and light system design thinking appropriate for a strong intern candidate.'
+    }
+
     const response = await fetch('/api/interview', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             messages: [{
                 role: 'user',
-                content: `Generate exactly 5 interview questions for an entry-level software engineering internship candidate at ${company}.
+                content: `Generate exactly 5 interview questions for an entry-level software engineering internship candidate, at ${difficulty} difficulty level.
 
 Include a mix of:
-- 2 technical questions: easy-to-medium fundamentals (basic programming concepts, data structures, or simple problem-solving). No system design or senior-level topics.
+- 2 technical questions: ${technicalGuidance}
 - 3 growth-focused questions: designed to assess the candidate's future potential - how they learn new things, how they handle challenges or failure, their motivation, or adaptability. These should NOT be technical/coding questions.
 
 Return ONLY a JSON array of 5 strings, no explanation. Example: ["Question 1", "Question 2", "Question 3", "Question 4", "Question 5"]`
@@ -113,7 +122,7 @@ async function getAllFeedback() {
         body: JSON.stringify({
             messages: [{
                 role: 'user',
-                content: `You are a ${selectedCompany} interviewer reviewing an entry-level internship candidate's mock interview answers.
+                content: `You are an interviewer reviewing an entry-level internship candidate's mock interview answers, conducted at ${selectedDifficulty} difficulty.
 
 ${answersText}
 

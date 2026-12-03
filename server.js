@@ -19,7 +19,7 @@ app.post('/api/interview', async function (req, res) {
 
     const completion = await groq.chat.completions.create({
       messages: messages,
-      model: 'model: 'qwen/qwen3.8-27b''
+     model: 'qwen/qwen3.8-27b'
     })
 
     const text = completion.choices[0].message.content
